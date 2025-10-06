@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JustLend Content</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar to match theme */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1e293b; } /* Slate 800 */
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; } /* Slate 600 */
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; } /* Slate 500 */
+    </style>
+</head>
+<body class="bg-gradient-to-b from-slate-900 via-slate-800 to-slate-700 text-gray-200 antialiased min-h-screen">
+
+    <main>
+        <section id="home-page" class="page-section container mx-auto px-6 py-20 md:py-28 text-center">
+            <h1 class="text-4xl md:text-6xl font-extrabold leading-tight text-white" data-aos="fade-up">
+                Empowering Financial Connections, <br>
+                <span class="text-blue-400">One Loan at a Time.</span>
+            </h1>
+            <p class="mt-6 text-lg text-slate-300 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+                JustLend is a peer-to-peer lending platform that connects borrowers with lenders directly, ensuring fair rates and transparent transactions for everyone.
+            </p>
+            <button id="get-started-btn" class="mt-10 py-3 px-8 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold shadow-lg transition-transform duration-200 hover:scale-105" data-aos="fade-up" data-aos-delay="200">
+                Get Started
+            </button>
+        </section>
+
+        <section id="history-page" class="page-section hidden container mx-auto px-6 py-16">
+            <h2 class="text-4xl font-bold mb-10 text-center text-white" data-aos="fade-up">Transaction History</h2>
+            <div id="history-list" class="space-y-4 max-w-4xl mx-auto">
+                 </div>
+        </section>
+    </main>
+    
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            AOS.init({ duration: 1000, once: true });
+
+            // --- STATE MANAGEMENT ---
+            const state = {
+                isLoggedIn: false,
+                currentUser: 'DemoUser',
+                currentPage: 'home',
+                history: [
+                    { id: 101, type: 'lent', amount: 7500, user: 'Vikram Reddy', date: '2025-09-28', status: 'repayment pending' },
+                    { id: 102, type: 'borrowed', amount: 2000, user: 'Nisha Desai', date: '2025-08-15', status: 'repaid' },
+                ],
+            };
+
+            // --- DOM ELEMENTS ---
+            const pages = document.querySelectorAll('.page-section');
+            const historyList = document.getElementById('history-list');
+
+            // --- UI UPDATE FUNCTIONS ---
+            const renderHistory = () => {
+                historyList.innerHTML = '';
+                if (state.history.length === 0) {
+                    historyList.innerHTML = `<div class="text-center py-10 bg-slate-800/70 backdrop-blur-sm rounded-3xl"><p class="text-slate-400">No transactions yet.</p></div>`;
+                    return;
+                }
+                state.history.forEach(item => {
+                    const isLent = item.type === 'lent';
+                    const historyItem = document.createElement('div');
+                    historyItem.className = 'bg-slate-800/70 backdrop-blur-sm p-4 rounded-2xl flex flex-wrap items-center justify-between gap-4';
+                    historyItem.innerHTML = `
+                        <div class="flex items-center gap-4">
+                            <div class="p-3 rounded-full ${isLent ? 'bg-blue-500/10 text-blue-400' : 'bg-red-500/10 text-red-400'}">
+                                ${isLent ? 
+                                `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>` : 
+                                `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7 7 17"/><path d="M17 17H7V7"/></svg>`}
+                            </div>
+                            <div>
+                                <p class="font-semibold text-white capitalize">${item.type} to ${item.user}</p>
+                                <p class="text-sm text-slate-400">${new Date(item.date).toDateString()}</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                             <p class="font-bold text-lg text-white">₹${item.amount.toLocaleString('en-IN')}</p>
+                             <p class="text-sm font-medium capitalize ${item.status === 'repaid' ? 'text-green-400' : 'text-yellow-400'}">${item.status}</p>
+                        </div>`;
+                    historyList.appendChild(historyItem);
+                });
+            };
+
+            const updateUI = () => {
+                pages.forEach(p => p.classList.add('hidden'));
+                const currentPageElement = document.getElementById(`${state.currentPage}-page`);
+                if (currentPageElement) {
+                    currentPageElement.classList.remove('hidden');
+                }
+                if (state.currentPage === 'history') renderHistory();
+            };
+            
+            // --- EVENT LISTENERS ---
+            const navigateTo = (page) => {
+                state.currentPage = page;
+                updateUI();
+            };
+
+            // Example of how a parent frame would call this function
+            window.navigateToPage = navigateTo;
+
+            // --- INITIALIZATION ---
+            updateUI();
+        });
+    </script>
+
+</body>
+</html>

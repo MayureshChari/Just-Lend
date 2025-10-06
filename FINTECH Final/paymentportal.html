@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Your Payment - P2P Platform</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Configure Tailwind to use Inter font and enable fluid animations */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        :root {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Custom styles for smooth transitions and hidden content */
+        .tab-content {
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: opacity 0.5s ease-in-out, max-height 0.7s ease-in-out;
+        }
+
+        .tab-content.active {
+            opacity: 1;
+            max-height: 1000px; /* Large enough value to reveal content */
+            padding-top: 1.5rem; /* pt-6 */
+        }
+
+        /* Specific style for active button to give it a "pressed" look */
+        .tab-btn.active {
+            box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.1); /* Subtle inset shadow */
+            border-bottom: 3px solid var(--tw-color-blue-600);
+        }
+
+        /* Custom placeholder color for form inputs */
+        input::placeholder {
+            color: #9ca3af; /* gray-400 */
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+
+    <!-- Payment Container Card -->
+    <div id="payment-container" class="w-full max-w-lg bg-white rounded-xl shadow-2xl overflow-hidden transition-all duration-500 transform hover:shadow-xl">
+
+        <!-- Header -->
+        <header class="bg-blue-600 p-6 text-white">
+            <h1 class="text-3xl font-extrabold">Complete Payment</h1>
+            <p class="mt-1 text-blue-200">Secure transaction via P2P Gateway.</p>
+        </header>
+
+        <!-- Amount Display -->
+        <div class="p-6 border-b border-gray-200">
+            <div class="flex justify-between items-center">
+                <div>
+                    <p class="text-sm font-medium text-gray-500">Amount Due</p>
+                    <p class="text-4xl font-bold text-gray-800 mt-1">₹500.00</p>
+                </div>
+                <div class="text-blue-500 bg-blue-50 p-3 rounded-lg flex items-center justify-center">
+                    <!-- Icon for Transaction -->
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Options Navigation (Tabs) -->
+        <nav class="flex border-b border-gray-200" id="payment-tabs">
+            <button data-target="upi" class="tab-btn active flex-1 py-4 text-center text-sm font-semibold text-gray-700 hover:bg-blue-50 transition duration-300 ease-in-out" onclick="switchPaymentMethod('upi')">
+                <svg class="w-5 h-5 inline-block mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V6m0 4v4m0 4v2"></path></svg>
+                UPI
+            </button>
+            <button data-target="card" class="tab-btn flex-1 py-4 text-center text-sm font-semibold text-gray-700 hover:bg-blue-50 transition duration-300 ease-in-out" onclick="switchPaymentMethod('card')">
+                <svg class="w-5 h-5 inline-block mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+                Card
+            </button>
+            <button data-target="netbanking" class="tab-btn flex-1 py-4 text-center text-sm font-semibold text-gray-700 hover:bg-blue-50 transition duration-300 ease-in-out" onclick="switchPaymentMethod('netbanking')">
+                <svg class="w-5 h-5 inline-block mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h12"></path></svg>
+                Net Banking
+            </button>
+        </nav>
+
+        <!-- Payment Content (Scrollable Area) -->
+        <div class="p-6">
+
+            <!-- UPI Content Section -->
+            <div id="upi-content" class="tab-content active" data-method="upi">
+                <h3 class="text-xl font-semibold text-gray-700 mb-4">Unified Payment Interface (UPI)</h3>
+
+                <!-- UPI Sub-Navigation -->
+                <div class="flex space-x-2 bg-gray-50 p-2 rounded-lg mb-6">
+                    <button data-upi-mode="id" class="upi-btn active flex-1 py-2 text-center text-sm font-medium text-blue-700 bg-white shadow-md rounded-lg transition-all duration-300" onclick="switchUpiMode('id')">
+                        Pay via UPI ID
+                    </button>
+                    <button data-upi-mode="qr" class="upi-btn flex-1 py-2 text-center text-sm font-medium text-gray-700 hover:bg-white/50 rounded-lg transition-all duration-300" onclick="switchUpiMode('qr')">
+                        Scan QR Code
+                    </button>
+                </div>
+
+                <!-- UPI ID Form -->
+                <div id="upi-id-mode" class="upi-mode-content transition-opacity duration-300 active">
+                    <div class="space-y-4">
+                        <label for="upi_id" class="block text-sm font-medium text-gray-700">Enter your UPI ID (VPA)</label>
+                        <input type="text" id="upi_id" placeholder="e.g., yourname@bankname" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-200">
+                    </div>
+                    <button type="button" class="mt-6 w-full py-3 bg-blue-600 text-white font-bold rounded-lg shadow-lg hover:bg-blue-700 transition duration-300 transform hover:scale-[1.01] active:scale-[0.99]" onclick="processPayment('UPI ID')">
+                        Verify & Pay ₹500.00
+                    </button>
+                </div>
+
+                <!-- UPI QR Code Display -->
+                <div id="upi-qr-mode" class="upi-mode-content transition-opacity duration-300 hidden text-center">
+                    <p class="text-gray-600 mb-4">Open any UPI app (Google Pay, PhonePe, etc.) and scan the QR code below.</p>
+                    <div class="inline-block p-4 bg-white border border-gray-200 rounded-xl shadow-inner animate-pulse">
+                         <!-- Placeholder for QR Code Image -->
+                        <img src="https://placehold.co/200x200/4F46E5/ffffff?text=UPI+QR+CODE" alt="UPI QR Code Placeholder" class="w-48 h-48 rounded-md">
+                    </div>
+                    <p class="text-xs text-gray-400 mt-3">Scan this code using your preferred UPI app.</p>
+                    <button type="button" class="mt-6 w-full py-3 bg-blue-600 text-white font-bold rounded-lg shadow-lg hover:bg-blue-700 transition duration-300 transform hover:scale-[1.01] active:scale-[0.99]" onclick="processPayment('UPI QR Code')">
+                        Payment Complete (I have Paid)
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Debit/Credit Card Content Section -->
+            <div id="card-content" class="tab-content" data-method="card">
+                <h3 class="text-xl font-semibold text-gray-700 mb-4">Debit/Credit Card</h3>
+                <form class="space-y-4">
+                    <div class="space-y-1">
+                        <label for="card_number" class="block text-sm font-medium text-gray-700">Card Number</label>
+                        <input type="text" id="card_number" placeholder="XXXX XXXX XXXX XXXX" maxlength="19" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-200">
+                    </div>
+
+                    <div class="space-y-1">
+                        <label for="card_name" class="block text-sm font-medium text-gray-700">Name on Card</label>
+                        <input type="text" id="card_name" placeholder="John Doe" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-200">
+                    </div>
+
+                    <div class="flex space-x-4">
+                        <div class="flex-1 space-y-1">
+                            <label for="expiry_date" class="block text-sm font-medium text-gray-700">Expiry (MM/YY)</label>
+                            <input type="text" id="expiry_date" placeholder="MM/YY" maxlength="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-200">
+                        </div>
+                        <div class="flex-1 space-y-1">
+                            <label for="cvv" class="block text-sm font-medium text-gray-700">CVV</label>
+                            <input type="password" id="cvv" placeholder="***" maxlength="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-200">
+                        </div>
+                    </div>
+
+                    <button type="button" class="mt-6 w-full py-3 bg-blue-600 text-white font-bold rounded-lg shadow-lg hover:bg-blue-700 transition duration-300 transform hover:scale-[1.01] active:scale-[0.99]" onclick="processPayment('Debit/Credit Card')">
+                        Pay ₹500.00
+                    </button>
+                </form>
+            </div>
+
+            <!-- Net Banking Content Section -->
+            <div id="netbanking-content" class="tab-content" data-method="netbanking">
+                <h3 class="text-xl font-semibold text-gray-700 mb-4">Net Banking</h3>
+                <div class="space-y-4">
+                    <label for="bank_select" class="block text-sm font-medium text-gray-700">Select Your Bank</label>
+                    <select id="bank_select" class="w-full px-4 py-3 border border-gray-300 bg-white rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-200 appearance-none">
+                        <option value="">-- Select Bank --</option>
+                        <option value="HDFC">HDFC Bank</option>
+                        <option value="ICICI">ICICI Bank</option>
+                        <option value="SBI">State Bank of India</option>
+                        <option value="AXIS">Axis Bank</option>
+                        <option value="KOTAK">Kotak Mahindra Bank</option>
+                        <option value="Other">Other Bank</option>
+                    </select>
+                </div>
+                <p class="text-sm text-gray-500 mt-4">You will be redirected to your bank's secure payment portal.</p>
+                <button type="button" class="mt-6 w-full py-3 bg-blue-600 text-white font-bold rounded-lg shadow-lg hover:bg-blue-700 transition duration-300 transform hover:scale-[1.01] active:scale-[0.99]" onclick="processPayment('Net Banking')">
+                    Continue to Pay
+                </button>
+            </div>
+
+            <!-- Custom Modal for Alerts (Instead of alert()) -->
+            <div id="custom-alert" class="hidden fixed inset-0 bg-gray-900 bg-opacity-50 flex items-center justify-center z-50 transition-opacity duration-300">
+                <div class="bg-white p-6 rounded-lg shadow-2xl max-w-sm w-full transform transition-all duration-300 scale-95">
+                    <h4 class="text-lg font-bold text-gray-800 mb-3" id="alert-title">Payment Initiated</h4>
+                    <p class="text-gray-600 mb-4" id="alert-message">You chose to pay using UPI ID. (Simulated)</p>
+                    <button class="w-full py-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition duration-300" onclick="hideAlert()">Close</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Function to show the custom alert modal.
+         * @param {string} title - The title of the alert.
+         * @param {string} message - The message content.
+         */
+        function showAlert(title, message) {
+            document.getElementById('alert-title').textContent = title;
+            document.getElementById('alert-message').textContent = message;
+            const alertModal = document.getElementById('custom-alert');
+            alertModal.classList.remove('hidden');
+            // Animate in the modal content
+            alertModal.querySelector('div').classList.remove('scale-95');
+            alertModal.querySelector('div').classList.add('scale-100');
+        }
+
+        /**
+         * Function to hide the custom alert modal.
+         */
+        function hideAlert() {
+            const alertModal = document.getElementById('custom-alert');
+            // Animate out the modal content
+            alertModal.querySelector('div').classList.remove('scale-100');
+            alertModal.querySelector('div').classList.add('scale-95');
+
+            setTimeout(() => {
+                alertModal.classList.add('hidden');
+            }, 300); // Match CSS transition duration
+        }
+
+        /**
+         * Simulates the payment processing step and shows a confirmation.
+         * In a real application, this would involve API calls.
+         * @param {string} method - The payment method used.
+         */
+        function processPayment(method) {
+            showAlert('Processing Payment', `You are initiating a ₹500.00 payment using ${method}. In a real application, you would now be redirected or prompted to complete the transaction.`);
+        }
+
+        /**
+         * Handles the switching between major payment tabs (UPI, Card, Net Banking).
+         * @param {string} newMethod - The data-target value of the new method (e.g., 'upi').
+         */
+        function switchPaymentMethod(newMethod) {
+            const contents = document.querySelectorAll('.tab-content');
+            const buttons = document.querySelectorAll('.tab-btn');
+
+            // 1. Deactivate all content and buttons
+            contents.forEach(content => {
+                content.classList.remove('active');
+            });
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // 2. Activate the selected content section
+            const newContent = document.querySelector(`[data-method="${newMethod}"]`);
+            if (newContent) {
+                newContent.classList.add('active');
+            }
+
+            // 3. Activate the selected button
+            const newButton = document.querySelector(`.tab-btn[data-target="${newMethod}"]`);
+            if (newButton) {
+                newButton.classList.add('active');
+            }
+
+            // 4. Ensure UPI mode defaults to ID when switching back to UPI
+            if (newMethod === 'upi') {
+                 switchUpiMode('id');
+            }
+        }
+
+        /**
+         * Handles the switching between UPI sub-modes (UPI ID and QR Code).
+         * @param {string} newMode - The data-upi-mode value (e.g., 'id' or 'qr').
+         */
+        function switchUpiMode(newMode) {
+            const modeContents = document.querySelectorAll('.upi-mode-content');
+            const modeButtons = document.querySelectorAll('.upi-btn');
+
+            // 1. Deactivate all content and buttons
+            modeContents.forEach(content => {
+                content.classList.remove('active');
+                content.classList.add('hidden');
+            });
+            modeButtons.forEach(button => {
+                button.classList.remove('active', 'bg-white', 'shadow-md', 'text-blue-700');
+                button.classList.add('text-gray-700', 'hover:bg-white/50');
+            });
+
+            // 2. Activate the selected content section
+            const newModeContent = document.getElementById(`upi-${newMode}-mode`);
+            if (newModeContent) {
+                newModeContent.classList.remove('hidden');
+                newModeContent.classList.add('active');
+            }
+
+            // 3. Activate the selected button
+            const newModeButton = document.querySelector(`.upi-btn[data-upi-mode="${newMode}"]`);
+            if (newModeButton) {
+                newModeButton.classList.add('active', 'bg-white', 'shadow-md', 'text-blue-700');
+                newModeButton.classList.remove('text-gray-700', 'hover:bg-white/50');
+            }
+        }
+
+        // Initialize the page by ensuring the default UPI ID mode is active on load
+        window.onload = function() {
+            // Initial call to set up UPI ID mode's visual state
+            switchUpiMode('id');
+
+            // Card Input Formatting (for better UX)
+            const cardNumberInput = document.getElementById('card_number');
+            if (cardNumberInput) {
+                cardNumberInput.addEventListener('input', function(e) {
+                    // Remove all non-digits
+                    let value = e.target.value.replace(/\D/g, '');
+                    // Add space after every 4 digits
+                    e.target.value = value.match(/.{1,4}/g)?.join(' ') || '';
+                });
+            }
+
+            const expiryInput = document.getElementById('expiry_date');
+            if (expiryInput) {
+                expiryInput.addEventListener('input', function(e) {
+                    // Remove all non-digits
+                    let value = e.target.value.replace(/\D/g, '');
+                    // Format as MM/YY
+                    if (value.length > 2) {
+                        e.target.value = value.substring(0, 2) + '/' + value.substring(2, 4);
+                    } else {
+                        e.target.value = value;
+                    }
+                });
+            }
+        };
+
+    </script>
+</body>
+</html>

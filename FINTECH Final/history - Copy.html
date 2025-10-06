@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Transaction History | JustLend</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <!-- Added Inter font from Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* Applied Inter font to the body */
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-slate-900 via-slate-800 to-slate-700 text-gray-200">
+
+  <section class="relative py-16 px-8 text-center">
+    <h1 class="text-4xl font-bold mb-2" data-aos="fade-up">Transaction History</h1>
+    <p class="text-lg max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="200">
+      Keep track of all your lending and borrowing activities with ease.
+    </p>
+  </section>
+
+  <section class="py-12 px-6 max-w-6xl mx-auto">
+    <div class="bg-slate-800 bg-opacity-70 backdrop-blur-sm rounded-3xl shadow-xl p-6" data-aos="fade-up">
+      <h2 class="text-2xl font-bold text-blue-400 mb-6">All Transactions</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse text-gray-200">
+          <thead>
+            <tr class="bg-slate-700 text-left text-gray-300 uppercase text-sm">
+              <th class="py-3 px-4 rounded-tl-lg">Date</th>
+              <th class="py-3 px-4">User</th>
+              <th class="py-3 px-4">Type</th>
+              <th class="py-3 px-4">Amount</th>
+              <th class="py-3 px-4">Status</th>
+              <th class="py-3 px-4 rounded-tr-lg">Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-b border-slate-600 hover:bg-slate-700 transition">
+              <td class="py-3 px-4">2025-09-20</td>
+              <td class="py-3 px-4">Rahul</td>
+              <td class="py-3 px-4 text-green-400 font-semibold">Lend</td>
+              <td class="py-3 px-4 font-bold">₹5,000</td>
+              <td class="py-3 px-4"><span class="bg-green-900 bg-opacity-50 text-green-300 px-3 py-1 rounded-full text-sm">Completed</span></td>
+              <td class="py-3 px-4">Lent to Rahul</td>
+            </tr>
+            <tr class="border-b border-slate-600 hover:bg-slate-700 transition">
+              <td class="py-3 px-4">2025-09-25</td>
+              <td class="py-3 px-4">Priya</td>
+              <td class="py-3 px-4 text-red-400 font-semibold">Borrow</td>
+              <td class="py-3 px-4 font-bold">₹3,000</td>
+              <td class="py-3 px-4"><span class="bg-yellow-900 bg-opacity-50 text-yellow-300 px-3 py-1 rounded-full text-sm">Pending</span></td>
+              <td class="py-3 px-4">Borrowed from Priya</td>
+            </tr>
+            <tr class="border-b border-slate-600 hover:bg-slate-700 transition">
+              <td class="py-3 px-4">2025-09-28</td>
+              <td class="py-3 px-4">Anjali</td>
+              <td class="py-3 px-4 text-green-400 font-semibold">Lend</td>
+              <td class="py-3 px-4 font-bold">₹10,000</td>
+              <td class="py-3 px-4"><span class="bg-green-900 bg-opacity-50 text-green-300 px-3 py-1 rounded-full text-sm">Completed</span></td>
+              <td class="py-3 px-4">Lent to Anjali</td>
+            </tr>
+            <tr class="border-b border-slate-600 hover:bg-slate-700 transition">
+              <td class="py-3 px-4">2025-09-30</td>
+              <td class="py-3 px-4">Amit</td>
+              <td class="py-3 px-4 text-red-400 font-semibold">Borrow</td>
+              <td class="py-3 px-4 font-bold">₹7,500</td>
+              <td class="py-3 px-4"><span class="bg-red-900 bg-opacity-50 text-red-300 px-3 py-1 rounded-full text-sm">Overdue</span></td>
+              <td class="py-3 px-4">Borrowed from Amit</td>
+            </tr>
+            <tr class="border-b border-slate-600 hover:bg-slate-700 transition">
+              <td class="py-3 px-4">2025-10-01</td>
+              <td class="py-3 px-4">Riya</td>
+              <td class="py-3 px-4 text-green-400 font-semibold">Lend</td>
+              <td class="py-3 px-4 font-bold">₹2,500</td>
+              <td class="py-3 px-4"><span class="bg-green-900 bg-opacity-50 text-green-300 px-3 py-1 rounded-full text-sm">Completed</span></td>
+              <td class="py-3 px-4">Lent to Riya</td>
+            </tr>
+            <tr class="border-b border-slate-600 hover:bg-slate-700 transition">
+              <td class="py-3 px-4">2025-10-02</td>
+              <td class="py-3 px-4">Karan</td>
+              <td class="py-3 px-4 text-red-400 font-semibold">Borrow</td>
+              <td class="py-3 px-4 font-bold">₹6,000</td>
+              <td class="py-3 px-4"><span class="bg-yellow-900 bg-opacity-50 text-yellow-300 px-3 py-1 rounded-full text-sm">Pending</span></td>
+              <td class="py-3 px-4">Borrowed from Karan</td>
+            </tr>
+            <tr class="border-b border-slate-600 hover:bg-slate-700 transition">
+              <td class="py-3 px-4">2025-10-03</td>
+              <td class="py-3 px-4">Sana</td>
+              <td class="py-3 px-4 text-green-400 font-semibold">Lend</td>
+              <td class="py-3 px-4 font-bold">₹8,000</td>
+              <td class="py-3 px-4"><span class="bg-green-900 bg-opacity-50 text-green-300 px-3 py-1 rounded-full text-sm">Completed</span></td>
+              <td class="py-3 px-4">Lent to Sana</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-slate-900 text-gray-300 py-6 text-center mt-10">
+    <p>© 2025 JustLend. All rights reserved.</p>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>AOS.init({ duration: 1000, once: true });</script>
+</body>
+</html>
+
